@@ -1,5 +1,13 @@
 # outline-sync
 
+## 0.2.7
+
+### Patch Changes
+
+- 8be51b7: Bump the pinned Node.js version to 22.23.4 and `@types/node` to 22.x.
+- b1b338c: Update dependencies to fix security advisories, including LangChain 1.x (`@langchain/community`, `@langchain/core`, `@langchain/textsplitters`). The optional peer dependencies `@langchain/anthropic`, `@langchain/google-genai` and `@langchain/openai` now require their 1.x/2.x releases, and MCP tools and resources use the non-deprecated `registerTool`/`registerResource` API.
+- 6769ad5: Fix vulnerable dependencies, including a high-severity `zod` advisory (memory exhaustion when validating oversized constrained collections) by upgrading `zod` from v3 to v4.6. Config defaults behave as before: omitted `outline`, `behavior`, `mcp` and collection `mcp` blocks still get their default values. Also updates `cross-spawn`, `ws`, `form-data`, `file-type`, `playwright` and `uuid` to patched versions.
+
 ## 0.2.6
 
 ### Patch Changes
