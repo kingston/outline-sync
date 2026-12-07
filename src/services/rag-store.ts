@@ -1,6 +1,7 @@
-import type { Document } from '@langchain/core/documents';
+import type { DocumentInterface } from '@langchain/core/documents';
 
 import { FaissStore } from '@langchain/community/vectorstores/faiss';
+import { Document } from '@langchain/core/documents';
 import { RecursiveCharacterTextSplitter } from '@langchain/textsplitters';
 import path from 'node:path';
 
@@ -96,14 +97,16 @@ export async function indexRagStoreForCollection(
           )
         : `documents://${createSafeFilename(collection.name)}/${collectionFile.relativePath}`;
 
-    documentsToAdd.push({
-      pageContent: collectionFile.content,
-      metadata: {
-        lastModifiedAt: collectionFile.lastModifiedAt.toISOString(),
-        documentRelativePath: collectionFile.relativePath,
-        documentUri,
-      },
-    });
+    documentsToAdd.push(
+      new Document<IndexedDocumentMetadata>({
+        pageContent: collectionFile.content,
+        metadata: {
+          lastModifiedAt: collectionFile.lastModifiedAt.toISOString(),
+          documentRelativePath: collectionFile.relativePath,
+          documentUri,
+        },
+      }),
+    );
   }
   const mdSplitter = RecursiveCharacterTextSplitter.fromLanguage('markdown', {
     chunkSize: CHUNK_SIZE,
@@ -187,7 +190,7 @@ export async function searchRagStore(
   const results = (await vectorStore.similaritySearchWithScore(
     query,
     limit,
-  )) as [Document<IndexedDocumentMetadata>, number][];
+  )) as [DocumentInterface<IndexedDocumentMetadata>, number][];
 
   return {
     results: results.map(([result, score]) => ({

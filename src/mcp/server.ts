@@ -50,8 +50,9 @@ export class MCPServer {
       throw new Error('No collections configured for MCP');
     }
 
-    const transport =
-      this.options.transport ?? (this.config.mcp.transport as string);
+    // Widened to string so unexpected CLI input still hits the error below
+    const transport: string =
+      this.options.transport ?? this.config.mcp.transport;
 
     if (transport === 'stdio') {
       await this.startStdioTransport();

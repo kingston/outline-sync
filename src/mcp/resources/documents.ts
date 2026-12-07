@@ -42,7 +42,7 @@ export function setupMcpDocumentResource(
       }
 
       const collection = collections.find(
-        (collection) => createSafeFilename(collection.name) === collectionKey,
+        (c) => createSafeFilename(c.name) === collectionKey,
       );
       if (!collection) {
         throw new Error(`Collection not found: ${collectionKey}`);
@@ -50,9 +50,7 @@ export function setupMcpDocumentResource(
 
       const documents = await readCollectionFiles(collection);
 
-      const document = documents.find(
-        (document) => document.relativePath === documentPath,
-      );
+      const document = documents.find((d) => d.relativePath === documentPath);
       if (!document) {
         throw new Error(`Document not found: ${documentPath}`);
       }

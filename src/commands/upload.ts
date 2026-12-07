@@ -275,7 +275,9 @@ async function processImagesInContent(
           chalk.red(`\n  ✗ Failed to upload image: ${image.relativePath}`),
         );
         console.error(chalk.red(`     ${String(error)}`));
-        throw new Error(`Failed to upload image ${image.relativePath}`);
+        throw new Error(`Failed to upload image ${image.relativePath}`, {
+          cause: error,
+        });
       }
     }
   }
@@ -408,7 +410,7 @@ async function createNewDocument(
 
   try {
     // Process images with the new document ID
-    const processedContent = await processImagesInContent(
+    const contentWithImages = await processImagesInContent(
       outlineService,
       parsedDoc.content,
       document.id,
@@ -418,7 +420,7 @@ async function createNewDocument(
 
     // Update the document with the final content
     const finalDocument = await outlineService.updateDocument(document.id, {
-      text: processedContent,
+      text: contentWithImages,
       publish: true,
     });
 
