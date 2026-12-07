@@ -44,9 +44,9 @@ export async function writeDocumentFile(
 /**
  * Check if a directory exists
  */
-export async function directoryExists(path: string): Promise<boolean> {
+export async function directoryExists(dirPath: string): Promise<boolean> {
   try {
-    const stat = await fs.stat(path);
+    const stat = await fs.stat(dirPath);
     return stat.isDirectory();
   } catch {
     return false;

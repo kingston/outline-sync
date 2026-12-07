@@ -37,7 +37,7 @@ export function setupSearchDocumentsTool(
       },
     },
     async (args) => {
-      const { query, limit = 5, includeContents = false } = args;
+      const { query, limit, includeContents } = args;
 
       if (!config.languageModel) {
         throw new Error('Language model configuration is required for search');
@@ -57,6 +57,7 @@ export function setupSearchDocumentsTool(
       } catch (error) {
         throw new Error(
           `Failed to create search index: ${error instanceof Error ? error.message : 'Unknown error'}`,
+          { cause: error },
         );
       }
 

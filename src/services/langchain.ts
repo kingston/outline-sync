@@ -5,7 +5,7 @@ import type { LanguageModelConfig } from '@src/types/config.js';
 
 function getErrorCode(error: unknown): string | undefined {
   if (error && typeof error === 'object' && 'code' in error) {
-    const { code } = error as { code: unknown };
+    const { code } = error;
     return typeof code === 'string' ? code : undefined;
   }
   return undefined;

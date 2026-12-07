@@ -40,6 +40,7 @@ export async function readDocumentFile(
   } catch (error) {
     throw new Error(
       `Failed to parse document file ${filePath}: ${String(error)}`,
+      { cause: error },
     );
   }
 }

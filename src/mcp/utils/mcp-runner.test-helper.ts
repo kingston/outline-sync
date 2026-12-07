@@ -1,5 +1,3 @@
-import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
-
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js';
 
@@ -60,7 +58,7 @@ export async function setupMcpTest({
       CallToolResultSchema,
     );
 
-    const typedResult = result as CallToolResult;
+    const typedResult = result;
     if (typedResult.content.length === 0) {
       throw new Error('No content returned from tool call');
     }

@@ -15,9 +15,9 @@ export async function loadConfig(configPath?: string): Promise<Config> {
     path.join(process.cwd(), 'outline-sync.config.json'),
   ].filter((x) => x !== undefined);
 
-  for (const path of possiblePaths) {
+  for (const candidatePath of possiblePaths) {
     try {
-      const fileContent = await readFile(path, 'utf8').catch(
+      const fileContent = await readFile(candidatePath, 'utf8').catch(
         handleFileNotFoundError,
       );
       if (fileContent === undefined) {
@@ -27,12 +27,15 @@ export async function loadConfig(configPath?: string): Promise<Config> {
       return configSchema.parse(config);
     } catch (error) {
       if (error instanceof ZodError) {
-        throw new TypeError(`Validation failed for ${path}: ${error.message}`, {
-          cause: error,
-        });
+        throw new TypeError(
+          `Validation failed for ${candidatePath}: ${error.message}`,
+          {
+            cause: error,
+          },
+        );
       }
       if (error instanceof SyntaxError) {
-        throw new TypeError(`Invalid JSON in file: ${path}`, {
+        throw new TypeError(`Invalid JSON in file: ${candidatePath}`, {
           cause: error,
         });
       }

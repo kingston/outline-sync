@@ -50,7 +50,7 @@
   "devDependencies": {
     "@changesets/cli": "2.29.7",
     "@faker-js/faker": "^10.6.0",
-    "@ktam/lint-node": "0.5.1",
+    "@ktam/lint-node": "0.7.1",
     "@tsconfig/node20": "^20.1.5",
     "@types/express": "^5.0.2",
     "@types/mime-types": "^2.1.4",

@@ -233,21 +233,21 @@ async function writeDocumentRecursive({
         const existingAttachment = imageFiles.find((file) =>
           file.startsWith(attachment.id),
         );
-        let filePath: string;
+        let attachmentPath: string;
         // Don't download the attachment if it already exists
         if (existingAttachment) {
-          filePath = path.join(imageDir, existingAttachment);
-          writtenPaths.add(filePath);
+          attachmentPath = path.join(imageDir, existingAttachment);
+          writtenPaths.add(attachmentPath);
         } else {
-          filePath = await outlineService.downloadAttachmentToDirectory(
+          attachmentPath = await outlineService.downloadAttachmentToDirectory(
             attachment.id,
             imageDir,
           );
         }
 
-        writtenPaths.add(filePath);
+        writtenPaths.add(attachmentPath);
 
-        return { ...attachment, localPath: filePath };
+        return { ...attachment, localPath: attachmentPath };
       }),
     );
 

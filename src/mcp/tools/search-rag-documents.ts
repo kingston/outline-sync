@@ -32,7 +32,7 @@ export function setupSearchRagDocumentsTool(
       },
     },
     async (args) => {
-      const { query, limit = 10 } = args;
+      const { query, limit } = args;
 
       if (!config.languageModel) {
         throw new Error(
@@ -54,6 +54,7 @@ export function setupSearchRagDocumentsTool(
       } catch (error) {
         throw new Error(
           `Failed to create RAG search index: ${error instanceof Error ? error.message : 'Unknown error'}`,
+          { cause: error },
         );
       }
 

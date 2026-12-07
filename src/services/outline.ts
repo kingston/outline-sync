@@ -112,6 +112,9 @@ export class OutlineService {
       collectionId: data.data.collectionId,
       text: data.data.text,
       parentDocumentId:
+        // The OpenAPI spec types this as `string`, but the API returns `null`
+        // for top-level documents.
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
         (data.data.parentDocumentId as string | null) ?? undefined,
     };
   }
