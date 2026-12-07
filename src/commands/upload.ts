@@ -106,10 +106,7 @@ async function processCollectionFiles(
     try {
       // Resolve parent document ID if it's a file path
       let resolvedParentId = file.parentDocumentId;
-      if (
-        resolvedParentId &&
-        !z.string().uuid().safeParse(resolvedParentId).success
-      ) {
+      if (resolvedParentId && !z.uuid().safeParse(resolvedParentId).success) {
         // This looks like a file path, not a document ID
         const parentDocId = filePathToDocumentId.get(resolvedParentId);
         if (parentDocId) {

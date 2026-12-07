@@ -56,9 +56,8 @@ export function setupGetDocumentByIdTool(
       description: 'Get details of a local document file by its UUID',
       inputSchema: {
         documentId: z
-          .string()
-          .describe('The UUID of the document to get')
-          .uuid('Invalid document UUID'),
+          .uuid('Invalid document UUID')
+          .describe('The UUID of the document to get'),
       },
     },
     async (getParams) => {

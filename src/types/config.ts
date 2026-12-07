@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const outlineConfigSchema = z.object({
-  apiUrl: z.string().url().default('https://app.getoutline.com/api'),
+  apiUrl: z.url().default('https://app.getoutline.com/api'),
 });
 
 export const collectionMcpConfigSchema = z.object({
@@ -12,7 +12,7 @@ export const collectionMcpConfigSchema = z.object({
 export const collectionConfigSchema = z.object({
   urlId: z.string(),
   directory: z.string().min(1).optional(),
-  mcp: collectionMcpConfigSchema.default({}),
+  mcp: collectionMcpConfigSchema.prefault({}),
 });
 
 export const behaviorConfigSchema = z.object({
@@ -34,11 +34,11 @@ export const languageModelConfigSchema = z.object({
 });
 
 export const configSchema = z.object({
-  outline: outlineConfigSchema.default({}),
+  outline: outlineConfigSchema.prefault({}),
   collections: z.array(collectionConfigSchema).default([]),
   outputDir: z.string().min(1).default('docs'),
-  behavior: behaviorConfigSchema.default({}),
-  mcp: mcpServerConfigSchema.default({}),
+  behavior: behaviorConfigSchema.prefault({}),
+  mcp: mcpServerConfigSchema.prefault({}),
   languageModel: languageModelConfigSchema.optional(),
 });
 
